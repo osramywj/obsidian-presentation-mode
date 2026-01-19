@@ -1,0 +1,10 @@
+{
+	"id": "obsidian-presentation-mode",
+	"name": "Presentation Mode",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "全屏演示模式插件，支持平滑滚动和自定义光标特效，类似飞书文档的演示功能",
+	"author": "Your Name",
+	"authorUrl": "https://github.com/yourusername",
+	"isDesktopOnly": true
+}

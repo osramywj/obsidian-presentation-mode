@@ -1,0 +1,317 @@
+/* ====================================
+   演示模式插件样式
+   ==================================== */
+
+/* 演示模式容器 */
+.presentation-mode-container {
+	--presentation-bg: #1a1a2e;
+	--presentation-font-scale: 120%;
+	
+	position: relative;
+	width: 100%;
+	height: 100%;
+	background-color: var(--presentation-bg);
+	overflow: hidden;
+}
+
+/* 演示包装器 */
+.presentation-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* 内容容器 */
+.presentation-content {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	padding: 5vh 10vw;
+	box-sizing: border-box;
+	overflow-y: auto;
+	overflow-x: hidden;
+	
+	/* 平滑滚动 */
+	scroll-behavior: smooth;
+	
+	/* 字体缩放 */
+	font-size: var(--presentation-font-scale);
+	
+	/* 继承 Obsidian 主题的文本颜色 */
+	color: var(--text-normal);
+	
+	/* 隐藏滚动条但保持功能 */
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Webkit 滚动条样式 - 继承 Obsidian 主题颜色 */
+.presentation-content::-webkit-scrollbar {
+	width: 8px;
+}
+
+.presentation-content::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.presentation-content::-webkit-scrollbar-thumb {
+	background-color: var(--scrollbar-thumb-bg, rgba(128, 128, 128, 0.3));
+	border-radius: 4px;
+}
+
+.presentation-content::-webkit-scrollbar-thumb:hover {
+	background-color: var(--scrollbar-active-thumb-bg, rgba(128, 128, 128, 0.5));
+}
+
+/* Canvas 光标特效层 */
+.cursor-effect-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1000;
+}
+
+/* 隐藏默认光标 */
+.presentation-mode-container,
+.presentation-wrapper,
+.presentation-content {
+	cursor: none !important;
+}
+
+/* ====================================
+   Markdown 内容样式
+   ==================================== */
+
+/* 标题样式 - 继承 Obsidian 主题颜色 */
+.presentation-content h1 {
+	font-size: 2.5em;
+	margin-bottom: 0.8em;
+	color: var(--h1-color, var(--text-normal));
+	border-bottom: 2px solid var(--interactive-accent);
+	padding-bottom: 0.3em;
+}
+
+.presentation-content h2 {
+	font-size: 2em;
+	margin-top: 1.2em;
+	margin-bottom: 0.6em;
+	color: var(--h2-color, var(--text-normal));
+}
+
+.presentation-content h3 {
+	font-size: 1.6em;
+	margin-top: 1em;
+	margin-bottom: 0.5em;
+	color: var(--h3-color, var(--text-normal));
+}
+
+.presentation-content h4,
+.presentation-content h5,
+.presentation-content h6 {
+	font-size: 1.3em;
+	margin-top: 0.8em;
+	margin-bottom: 0.4em;
+	color: var(--h4-color, var(--text-normal));
+}
+
+/* 段落样式 */
+.presentation-content p {
+	line-height: 1.8;
+	margin-bottom: 1.2em;
+}
+
+/* 链接样式 - 继承 Obsidian 主题颜色 */
+.presentation-content a {
+	color: var(--link-color, var(--text-accent));
+	text-decoration: none;
+	border-bottom: 1px dashed var(--link-color, var(--text-accent));
+	transition: all 0.2s ease;
+}
+
+.presentation-content a:hover {
+	color: var(--link-color-hover, var(--text-accent-hover));
+	border-bottom-style: solid;
+}
+
+/* 代码块样式 - 继承 Obsidian 主题颜色 */
+.presentation-content pre {
+	background-color: var(--code-background, rgba(0, 0, 0, 0.2));
+	border-radius: 8px;
+	padding: 1.2em;
+	margin: 1.2em 0;
+	overflow-x: auto;
+	border-left: 4px solid var(--interactive-accent);
+}
+
+.presentation-content code {
+	font-family: var(--font-monospace, 'Fira Code', 'JetBrains Mono', 'Consolas', monospace);
+	font-size: 0.9em;
+	color: var(--code-normal, inherit);
+}
+
+.presentation-content :not(pre) > code {
+	background-color: var(--code-background, rgba(0, 0, 0, 0.2));
+	padding: 0.2em 0.4em;
+	border-radius: 4px;
+	color: var(--code-normal, inherit);
+}
+
+/* 引用块样式 - 继承 Obsidian 主题颜色 */
+.presentation-content blockquote {
+	border-left: 4px solid var(--interactive-accent);
+	margin: 1.2em 0;
+	padding: 0.8em 1.2em;
+	background-color: var(--background-secondary, rgba(0, 0, 0, 0.1));
+	border-radius: 0 8px 8px 0;
+	font-style: italic;
+}
+
+/* 列表样式 */
+.presentation-content ul,
+.presentation-content ol {
+	padding-left: 2em;
+	line-height: 1.8;
+	margin-bottom: 1.2em;
+}
+
+.presentation-content li {
+	margin-bottom: 0.4em;
+}
+
+.presentation-content ul li::marker {
+	color: var(--list-marker-color, var(--interactive-accent));
+}
+
+.presentation-content ol li::marker {
+	color: var(--list-marker-color, var(--interactive-accent));
+}
+
+/* 表格样式 - 继承 Obsidian 主题颜色 */
+.presentation-content table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1.2em 0;
+}
+
+.presentation-content th,
+.presentation-content td {
+	border: 1px solid var(--table-border-color, var(--background-modifier-border));
+	padding: 0.8em 1em;
+	text-align: left;
+}
+
+.presentation-content th {
+	background-color: var(--table-header-background, var(--background-secondary));
+	font-weight: 600;
+}
+
+.presentation-content tr:nth-child(even) {
+	background-color: var(--table-row-even-background, var(--background-secondary-alt));
+}
+
+/* 图片样式 */
+.presentation-content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+	margin: 1em 0;
+}
+
+/* 分割线 - 继承 Obsidian 主题颜色 */
+.presentation-content hr {
+	border: none;
+	height: 2px;
+	background: linear-gradient(90deg, transparent, var(--interactive-accent), transparent);
+	margin: 2em 0;
+}
+
+/* 任务列表 - 继承 Obsidian 主题颜色 */
+.presentation-content input[type="checkbox"] {
+	width: 1.2em;
+	height: 1.2em;
+	margin-right: 0.5em;
+	accent-color: var(--checkbox-color, var(--interactive-accent));
+}
+
+/* ====================================
+   全屏模式时隐藏 Obsidian UI
+   ==================================== */
+
+/* 全屏时的样式 */
+.presentation-mode-container:fullscreen {
+	background-color: var(--presentation-bg);
+}
+
+.presentation-mode-container:fullscreen .presentation-wrapper {
+	width: 100vw;
+	height: 100vh;
+}
+
+/* ====================================
+   动画效果
+   ==================================== */
+
+/* 淡入动画 */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.presentation-content > * {
+	animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* 为每个元素添加延迟，创建依次出现的效果 */
+.presentation-content > *:nth-child(1) { animation-delay: 0.1s; }
+.presentation-content > *:nth-child(2) { animation-delay: 0.15s; }
+.presentation-content > *:nth-child(3) { animation-delay: 0.2s; }
+.presentation-content > *:nth-child(4) { animation-delay: 0.25s; }
+.presentation-content > *:nth-child(5) { animation-delay: 0.3s; }
+.presentation-content > *:nth-child(6) { animation-delay: 0.35s; }
+.presentation-content > *:nth-child(7) { animation-delay: 0.4s; }
+.presentation-content > *:nth-child(8) { animation-delay: 0.45s; }
+.presentation-content > *:nth-child(9) { animation-delay: 0.5s; }
+.presentation-content > *:nth-child(10) { animation-delay: 0.55s; }
+
+/* ====================================
+   响应式设计
+   ==================================== */
+
+@media (max-width: 768px) {
+	.presentation-content {
+		padding: 3vh 5vw;
+		font-size: calc(var(--presentation-font-scale) * 0.9);
+	}
+	
+	.presentation-content h1 {
+		font-size: 2em;
+	}
+	
+	.presentation-content h2 {
+		font-size: 1.6em;
+	}
+	
+	.presentation-content pre {
+		padding: 0.8em;
+		font-size: 0.85em;
+	}
+}
+
+/* 高分辨率屏幕优化 */
+@media (min-width: 1920px) {
+	.presentation-content {
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+}
